@@ -7,6 +7,7 @@ import { ECSClient } from "@aws-sdk/client-ecs";
 import { getTaskState, putTaskState, deleteTaskState } from "../services/task-state.js";
 import { routeMessage, savePendingMessage } from "../services/message.js";
 import { startTask } from "../services/container.js";
+import { invokeLambdaAgent } from "../services/lambda-agent.js";
 import { sendTelegramMessage } from "../services/telegram.js";
 import { resolveUserId, verifyOtpAndLink } from "../services/identity.js";
 import { resolveSecrets } from "../services/secrets.js";
@@ -152,6 +153,9 @@ export async function handler(event: {
       containerName: "openclaw",
       environment: taskEnv,
     },
+    agentRuntime: (process.env.AGENT_RUNTIME as "lambda" | "fargate" | "both") ?? "fargate",
+    invokeLambdaAgent: process.env.LAMBDA_AGENT_FUNCTION_ARN ? invokeLambdaAgent : undefined,
+    lambdaAgentFunctionArn: process.env.LAMBDA_AGENT_FUNCTION_ARN,
   });
 
   return { statusCode: 200, body: "OK" };

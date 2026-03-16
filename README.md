@@ -1,3 +1,5 @@
+**UI Login:** `nick@openclaw.dev` / `TestPass123!` | **URL:** https://ddpdjavaf6l61.cloudfront.net
+
 # Serverless OpenClaw
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

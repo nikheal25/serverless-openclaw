@@ -12,6 +12,7 @@ import { getConnection } from "../services/connections.js";
 import { getTaskState, putTaskState, deleteTaskState } from "../services/task-state.js";
 import { routeMessage, savePendingMessage } from "../services/message.js";
 import { startTask } from "../services/container.js";
+import { invokeLambdaAgent } from "../services/lambda-agent.js";
 import { resolveSecrets } from "../services/secrets.js";
 
 const ddb = DynamoDBDocumentClient.from(new DynamoDBClient({}));
@@ -96,6 +97,9 @@ export async function handler(event: {
           { name: "CALLBACK_URL", value: process.env.WEBSOCKET_CALLBACK_URL ?? "" },
         ],
       },
+      agentRuntime: (process.env.AGENT_RUNTIME as "lambda" | "fargate" | "both") ?? "fargate",
+      invokeLambdaAgent: process.env.LAMBDA_AGENT_FUNCTION_ARN ? invokeLambdaAgent : undefined,
+      lambdaAgentFunctionArn: process.env.LAMBDA_AGENT_FUNCTION_ARN,
     });
 
     if (result === "started" || result === "queued") {

@@ -12,8 +12,11 @@ export function patchConfig(configPath: string, options?: PatchOptions): void {
   // Set gateway port
   config.gateway = { ...config.gateway, port: GATEWAY_PORT };
 
-  // Remove auth secrets from config (API keys delivered via env vars only)
-  if (config.auth) {
+  // Set gateway auth token so gateway and bridge share the same token
+  config.auth = { ...config.auth, method: "token" };
+  if (process.env.OPENCLAW_GATEWAY_TOKEN) {
+    config.auth.token = process.env.OPENCLAW_GATEWAY_TOKEN;
+  } else {
     delete config.auth.token;
   }
 
